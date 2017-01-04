@@ -1,4 +1,4 @@
-![TinyORM](../raw/master/TinyORM-Logo.png "TinyORM")
+![TinyORM](../../raw/master/TinyORM-Logo.png "TinyORM")
 
 **TinyORM** by [Stan Drapkin](https://github.com/sdrapkin "Stan Drapkin")
 
