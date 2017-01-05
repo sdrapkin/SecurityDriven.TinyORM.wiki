@@ -1,14 +1,44 @@
 ## Install TinyORM From [NuGet](https://www.nuget.org/packages/TinyORM) ##
 `Install-Package TinyORM`
 
-## Write some code ##
+## Basic query ##
 ```csharp
-using SecurityDriven.TinyORM; // add "using" statement
+// add "using" statements
+using System.Threading.Tasks;
+using SecurityDriven.TinyORM; 
 ```
 
 ```csharp
 // create DbContext instance out of some connection string
 var db = DbContext.CreateDbContext(connectionString:
   "Data Source=.\\SQL2012;Initial Catalog=tempdb;Integrated Security=True;Pooling=true;Max Pool Size=3000;");
+
+var rows = await db.QueryAsync("select [Answer] = 2 + 3"); // "rows" is of type IReadOnlyList<dynamic>
+
+// You can use any of these 3 ways to dynamically access the row data:
+Console.WriteLine(rows[0].Answer); // 5
+Console.WriteLine(rows[0][0]); // 5
+Console.WriteLine(rows[0]["Answer"]); // 5
 ```
+## Static-type projection ##
+```csharp
+public class POCO
+{
+    public int Answer { get; set; }
+}
+```
+
+```csharp
+// single static projection:
+var poco = (rows[0] as RowStore).ToObject(() => new POCO());
+Console.WriteLine(poco.Answer); // 5
+
+// static projection of a list of rows:
+var ids = await db.QueryAsync("select [Answer] = object_id from sys.objects;");
+var pocoArray = ids.ToObjectArray(() => new POCO());
+for (int i = 0; i < pocoArray.Length; ++i)
+    Console.WriteLine(ids[i].Answer);
+```
+
+
 > [..unfinished..]
