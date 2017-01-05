@@ -36,9 +36,14 @@ Console.WriteLine(poco.Answer); // 5
 // static projection of a list of rows:
 var ids = await db.QueryAsync("select [Answer] = object_id from sys.objects;");
 var pocoArray = ids.ToObjectArray(() => new POCO());
-for (int i = 0; i < pocoArray.Length; ++i)
-    Console.WriteLine(ids[i].Answer);
+for (int i = 0; i < pocoArray.Length; ++i) Console.WriteLine(ids[i].Answer);
 ```
 
+## Parameterization ##
+```csharp
+var ids1 = await db.QueryAsync("select [Answer] = object_id from sys.objects where object_id between @low and @high;", new { @low = 10, @high = 40});
+
+var ids2 = await db.QueryAsync("select [Answer] = object_id from sys.objects where object_id in (@range)", new { @range = Enumerable.Range(1, 40) });
+```
 
 > [..unfinished..]
