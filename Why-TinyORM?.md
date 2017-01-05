@@ -9,7 +9,7 @@
  * `Dapper` requires manual transaction management. Many developers are not aware of importance of transactions, or do not know how to correctly start and manage transactions even when they want to write transaction-aware code. We have seen plenty of `Dapper` code that was very fast and very wrong.
  * **TinyORM** automatically creates and manages ambient transactions, and auto-enlists all participating connections. Even when no transaction scope is created by developers, all operations will execute in independent `READ COMMITTED` transactions. Transactions can be suppressed, but they are seamlessly enforced by default without any developer effort.
 3. API simplicity, ease-of-use, and ease-of-correct-use
-4. Focus
+4. Design & focus
  * `Dapper` fuses data-mapping with data-fetching. This leads to nontrivial API surface and complexity.
  * **TinyORM** focuses on untyped `dynamic` data-fetching which can be consumed directly, or materialized into strongly-typed objects via a 2nd stage &ndash; with negligible performance cost!
 5. Solutions to common problems
