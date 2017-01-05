@@ -18,4 +18,4 @@
     * Streaming BLOBs.
     * Auditing (ex. caller identity tracking, callsite tracking).
     * `UPDATE` statement creation based on change-tracking/snapshots.
-    * Clustering on `UNIQUEIDENTIFIER` that iss decentralized, disconnected, secure, and fragmentation-free.
+    * Clustering on `UNIQUEIDENTIFIER` (decentralized, disconnected, secure, and fragmentation-free).
