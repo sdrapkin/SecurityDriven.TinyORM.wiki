@@ -11,7 +11,7 @@
 3. API simplicity, ease-of-use, and ease-of-correct-use
 4. Focus
  * `Dapper` fuses data-mapping with data-fetching. This leads to nontrivial API surface and complexity.
- * **TinyORM** focuses on untyped `dynamic` data-fetching which can be consumed directly, or materialized into strongly-typed objects via a 2nd stage &ndash; with no material performance cost!
+ * **TinyORM** focuses on untyped `dynamic` data-fetching which can be consumed directly, or materialized into strongly-typed objects via a 2nd stage &ndash; with negligible performance cost!
 5. Solutions to common problems
  * **TinyORM** provides solutions for:
     * Batched bulk `CUD` queries
