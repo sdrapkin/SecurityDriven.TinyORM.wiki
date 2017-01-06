@@ -16,9 +16,9 @@ var db = DbContext.CreateDbContext(connectionString:
 var rows = await db.QueryAsync("select [Answer] = 2 + 3"); // "rows" is of type IReadOnlyList<dynamic>
 
 // You can use any of these 3 ways to dynamically access the row data:
-Console.WriteLine(rows[0].Answer); // 5
-Console.WriteLine(rows[0][0]); // 5
-Console.WriteLine(rows[0]["Answer"]); // 5
+Console.WriteLine(rows[0].Answer);    // 5 (name-based lookup)
+Console.WriteLine(rows[0]["Answer"]); // 5 (name-based lookup)
+Console.WriteLine(rows[0][0]);        // 5 (order-based lookup)
 ```
 ## Static-type projection ##
 ```csharp
@@ -93,7 +93,7 @@ foreach (var column in row)
 */
 ```
 
-## Convenient `.ToString()` row projection
+## `.ToString()` whole-row projection helper
 ```csharp
 var row = (await db.QueryAsync("select * from sys.objects")).First();
 	Console.WriteLine(row); // row.ToString() is called here
