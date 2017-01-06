@@ -77,18 +77,40 @@ Console.WriteLine(rows[0].answer is FieldNotFound); // True
 var row = (await db.QueryAsync("select * from sys.objects")).First();
 foreach (var column in row)
 	Console.WriteLine("[{0}] [{1}]", column.Key, (column.Value ?? "[NULL]").ToString());
-
-// [name] [sysrscols]
-// [object_id] [3]
-// [principal_id] [[NULL]]
-// [schema_id] [4]
-// [parent_object_id] [0]
-// [type] [S ]
-// [type_desc] [SYSTEM_TABLE]
-// [create_date] [2012-02-10 20:16:00]
-// [modify_date] [2012-02-10 20:16:00]
-// [is_ms_shipped] [True]
-// [is_published] [False]
-// [is_schema_published] [False]
+/*
+[name] [sysrscols]
+[object_id] [3]
+[principal_id] [[NULL]]
+[schema_id] [4]
+[parent_object_id] [0]
+[type] [S ]
+[type_desc] [SYSTEM_TABLE]
+[create_date] [2012-02-10 20:16:00]
+[modify_date] [2012-02-10 20:16:00]
+[is_ms_shipped] [True]
+[is_published] [False]
+[is_schema_published] [False]
+*/
 ```
+
+## Convenient `.ToString()` row projection
+```csharp
+var row = (await db.QueryAsync("select * from sys.objects")).First();
+	Console.WriteLine(row); // row.ToString() is called here
+/*
+[name, sysrscols]
+[object_id, 3]
+[principal_id, ]
+[schema_id, 4]
+[parent_object_id, 0]
+[type, S ]
+[type_desc, SYSTEM_TABLE]
+[create_date, 2012-02-10 20:16:00]
+[modify_date, 2012-02-10 20:16:00]
+[is_ms_shipped, True]
+[is_published, False]
+[is_schema_published, False]
+*/
+```
+
 > [..unfinished..]
