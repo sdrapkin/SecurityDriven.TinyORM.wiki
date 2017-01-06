@@ -113,4 +113,16 @@ var row = (await db.QueryAsync("select * from sys.objects")).First();
 */
 ```
 
+## Anonymous object result projection ##
+```csharp
+var rows = await db.QueryAsync("select top (4) * from sys.objects");
+foreach (var row in rows)
+	Console.WriteLine(new { Name = (string)row.name, ObjectId = (int)row.object_id });
+/*
+{ Name = sysrscols, ObjectId = 3 }
+{ Name = sysrowsets, ObjectId = 5 }
+{ Name = sysclones, ObjectId = 6 }
+{ Name = sysallocunits, ObjectId = 7 }
+*/
+```
 > [..unfinished..]
