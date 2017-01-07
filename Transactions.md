@@ -1,5 +1,5 @@
 ## Default behavior ##
-All **TinyORM** commands (`QueryAsync`, `QueryMultipleAsync`, etc.) run in a separate `READ COMMITTED` transaction by default.
+All **TinyORM** commands (`QueryAsync`, `QueryMultipleAsync`, etc.) run in a separate `READ COMMITTED` transaction by default if no outer transaction is declared. If an outer transaction is already declared, it will be joined by default.
 ```csharp
 var sql = "SELECT transaction_id FROM sys.dm_tran_current_transaction; SELECT transaction_isolation_level FROM sys.dm_exec_sessions WHERE session_id = @@SPID";
 var q1 = await db.QueryMultipleAsync(sql);
