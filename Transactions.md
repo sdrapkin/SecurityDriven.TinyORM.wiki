@@ -51,3 +51,18 @@ using (var ts = DbContext.CreateTransactionScope(
 [transaction_id, 42943] [transaction_isolation_level, 4]
 */
 ```
+
+## Concurrent independent transactions ##
+```csharp
+var start = DateTime.UtcNow;
+var q1Task = db.QueryAsync("WAITFOR DELAY '00:00:02'; SELECT [Answer] = 2;");
+var q2Task = db.QueryAsync("WAITFOR DELAY '00:00:02'; SELECT [Answer] = 3;");
+
+await Task.WhenAll(q1Task, q2Task);
+var end = DateTime.UtcNow;
+var time = (end - start);
+Console.WriteLine("Sum: {0}", q1Task.Result[0].Answer + q2Task.Result[0].Answer);
+Console.WriteLine($"{ time.TotalSeconds} seconds.");
+// Sum: 5
+// 2.0021145 seconds.
+```
