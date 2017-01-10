@@ -54,7 +54,8 @@ using (var ts = DbContext.CreateTransactionScope(
 
 ## Concurrent independent transactions ##
 ```csharp
-using (var outerScope = DbContext.CreateTransactionScope()) // preexisting ambient transaction beyond your control
+// 'outerScope' is some preexisting ambient transaction beyond your control
+using (var outerScope = DbContext.CreateTransactionScope())
 {
 	var start = DateTime.UtcNow;
 	var q1Task = Task.Run(async () =>
