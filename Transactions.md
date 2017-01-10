@@ -54,15 +54,36 @@ using (var ts = DbContext.CreateTransactionScope(
 
 ## Concurrent independent transactions ##
 ```csharp
-var start = DateTime.UtcNow;
-var q1Task = db.QueryAsync("WAITFOR DELAY '00:00:02'; SELECT [Answer] = 2;");
-var q2Task = db.QueryAsync("WAITFOR DELAY '00:00:02'; SELECT [Answer] = 3;");
+using (var outerScope = DbContext.CreateTransactionScope()) // preexisting ambient transaction beyond your control
+{
+	var start = DateTime.UtcNow;
+	var q1Task = Task.Run(async () =>
+	{
+		using (var ts1 = DbContext.CreateTransactionScope(TransactionScopeOption.RequiresNew))
+		{
+			var result = await db.QueryAsync("WAITFOR DELAY '00:00:02'; SELECT [Answer] = 2;");
+			ts1.Complete();
+			return result;
+		}
+	});
 
-await Task.WhenAll(q1Task, q2Task);
-var end = DateTime.UtcNow;
-var time = (end - start);
-Console.WriteLine("Sum: {0}", q1Task.Result[0].Answer + q2Task.Result[0].Answer);
-Console.WriteLine($"{ time.TotalSeconds} seconds.");
+	var q2Task = Task.Run(async () =>
+	{
+		using (var ts2 = DbContext.CreateTransactionScope(TransactionScopeOption.RequiresNew))
+		{
+			var result = await db.QueryAsync("WAITFOR DELAY '00:00:02'; SELECT [Answer] = 3;");
+			ts2.Complete();
+			return result;
+		}
+	});
+
+	await Task.WhenAll(q1Task, q2Task);
+	var end = DateTime.UtcNow;
+	var time = (end - start);
+	Console.WriteLine("Sum: {0}", q1Task.Result[0].Answer + q2Task.Result[0].Answer);
+	Console.WriteLine($"{time.TotalSeconds} seconds.");
+	outerScope.Complete();
+}
 // Sum: 5
 // 2.0021145 seconds.
 ```
