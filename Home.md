@@ -13,7 +13,7 @@
 8.  **POCOs** or `anonymous` objects are fine. No inheritance, interface, or attribute requirements.
 9.   Returns `dynamic` entities which can also be consumed directly, or projected to statically-typed objects (fast!).
 	* Either strict (perfect-match) or relaxed (best-effort) projection of `dynamic` to statically-typed objects.
-10.  Full **parameterization**, with parameter list expansion (ex. `WHERE Id IN (@IdList)`). This also helps prevent SQL injection.
+10.  Full **parameterization**, with parameter list expansion, ex. `WHERE Id IN (@IdList)`. It also helps prevent SQL injection.
 	* `CHAR`, `VARCHAR`, `NCHAR`, `NVARCHAR` support for `string` parameters. 
 11. Single or multiple Result Sets.
 12. **Snapshots** provide change-tracking, with `UPDATE` `T-SQL` generation for partial updates.
