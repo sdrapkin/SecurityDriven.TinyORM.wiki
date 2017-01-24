@@ -43,4 +43,35 @@ Console.WriteLine(result);
 ### Note:
 If you use [SQL Server Profiler](https://www.google.com/search?q=sql+server+profiler&tbm=isch) to inspect database traffic, you will see separate queries instead of batches, which might make you doubt that batching is actually working. This is merely a SQL Server Profiler representation. You can inspect the network traffic with a tool like [Wireshark](https://www.wireshark.org/) to confirm that batching is working. Another way to confirm is to note that a typical `QueryBatch` with multiple batches will commit much faster than sequentially invoking the same queries.
 
+## Combining query batches ##
+Multiple `QueryBatch` objects can be combined:
+```csharp
+var batch1 = DbContext.CreateQueryBatch();
+var batch2 = DbContext.CreateQueryBatch();
+for (int i = 0; i < 40; ++i)
+{
+	batch1.AddQuery("select [Answer] = 1;");
+	batch2.AddQuery("select [Answer] = 2;");
+}
+batch2.Append(batch1); // adding batch1 queries to batch2
+int result = await db.CommitQueryBatchAsync(DbContext.CreateQueryBatch(new[] { batch1, batch2 }));
+Console.WriteLine(result);
+// -3
+// No rows were changed per batch; 3 batches:
+// 1st batch of 50 queries; 2nd batch of 50 queries; 3rd batch of 20 queries
+// last batch is larger than short batch - triggers an additional db call
+```
 
+## Custom batch sizes ##
+```csharp
+var batch = DbContext.CreateQueryBatch(batchSize: 100); // setting batch size on creation
+for (int i = 0; i < 200; ++i)
+	batch.AddQuery("select [Answer] = 1;");
+
+batch.BatchSize = 123; // changing batch size later
+var newBatch = DbContext.CreateQueryBatch(queryBatchList: new[] { batch, batch }, batchSize: 1); // on combining
+int result = await db.CommitQueryBatchAsync(newBatch);
+Console.WriteLine(result);
+// -400
+// 400 separate batches with 1 query -- for API demonstration only, don't do this in production
+```
