@@ -1,4 +1,4 @@
-**Intro**
+**[TinyORM](../)**
 * [[Why TinyORM?]]
 * [[Quick start]]
 * [[Transactions]]
