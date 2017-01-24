@@ -1,5 +1,5 @@
 ## Batched queries ##
-All queries can be batched. However, the batch execution only returns the sum of all number-of-rows affected (as `INT`) per batch, which makes batched queries mostly suited for `CREATE/UPDATE/DELETE/MERGE` query types.
+All queries can be batched. However, the batch execution only returns the **sum** of all number-of-rows affected per batch (as `INT`), which makes batched queries mostly suited for `CREATE/UPDATE/DELETE/MERGE` query types. If no rows are affected per-batch, the per-batch result is `-1` (which will be summed with the other per-batch results over all batches).
 
 `QueryBatch` is a simple ordered list or queries. Batched queries are intelligently split over one or more database calls. If the last batch is _short_ (less than 1/3 of batch size), it will be merged into the previous batch rather than trigger an additional database call. Default batch size is `50` queries (can be user-provided, of course).
 
