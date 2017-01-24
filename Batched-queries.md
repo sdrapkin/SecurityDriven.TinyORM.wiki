@@ -63,8 +63,9 @@ Console.WriteLine(result);
 ```
 
 ## Custom batch sizes ##
+There are several opportunities to set a custom batch size:
 ```csharp
-var batch = DbContext.CreateQueryBatch(batchSize: 100); // setting batch size on creation
+var batch = DbContext.CreateQueryBatch(batchSize: 100); // setting custom batch size on creation
 for (int i = 0; i < 200; ++i)
 	batch.AddQuery("select [Answer] = 1;");
 
