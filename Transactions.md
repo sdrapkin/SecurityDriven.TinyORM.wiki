@@ -1,12 +1,14 @@
 ## Default behavior ##
 All **TinyORM** commands (`QueryAsync`, `QueryMultipleAsync`, etc.) run in a separate `READ COMMITTED` transaction by default if no outer transaction is declared. If an outer transaction is already declared, it will be joined by default.
 ```csharp
+
 var sql = "SELECT transaction_id FROM sys.dm_tran_current_transaction; SELECT transaction_isolation_level FROM sys.dm_exec_sessions WHERE session_id = @@SPID";
 var q1 = await db.QueryMultipleAsync(sql);
 var q2 = await db.QueryMultipleAsync(sql);
 
-Console.WriteLine("{0} {1}", q1[0][0], q1[1][0]);
-Console.WriteLine("{0} {1}", q2[0][0], q2[1][0]);
+{ Console.WriteLine("{0} {1}", q1[0][0], q1[1][0]); }
+{ Console.WriteLine("{0} {1}", q2[0][0], q2[1][0]); }
+
 /* "2" is READ COMMITTED
 [transaction_id, 38185] [transaction_isolation_level, 2]
 [transaction_id, 38188] [transaction_isolation_level, 2]
@@ -21,8 +23,8 @@ using (var ts = DbContext.CreateTransactionScope())
 	var q1 = await db.QueryMultipleAsync(sql);
 	var q2 = await db.QueryMultipleAsync(sql);
 
-	Console.WriteLine("{0} {1}", q1[0][0], q1[1][0]);
-	Console.WriteLine("{0} {1}", q2[0][0], q2[1][0]);
+	{ Console.WriteLine("{0} {1}", q1[0][0], q1[1][0]); }
+	{ Console.WriteLine("{0} {1}", q2[0][0], q2[1][0]); }
 
 	ts.Complete();
 }
@@ -41,8 +43,8 @@ using (var ts = DbContext.CreateTransactionScope(
 	var q1 = await db.QueryMultipleAsync(sql);
 	var q2 = await db.QueryMultipleAsync(sql);
 
-	Console.WriteLine("{0} {1}", q1[0][0], q1[1][0]);
-	Console.WriteLine("{0} {1}", q2[0][0], q2[1][0]);
+	{ Console.WriteLine("{0} {1}", q1[0][0], q1[1][0]); }
+	{ Console.WriteLine("{0} {1}", q2[0][0], q2[1][0]); }
 
 	ts.Complete();
 }
