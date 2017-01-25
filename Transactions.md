@@ -1,5 +1,7 @@
 ## Default behavior ##
 All **TinyORM** commands (`QueryAsync`, `QueryMultipleAsync`, etc.) run in a separate `READ COMMITTED` transaction by default if no outer transaction is declared. If an outer transaction is already declared, it will be joined by default.
+
+All queries run with [`NOCOUNT=ON`](https://msdn.microsoft.com/en-us/library/ms189837) and [`XACT_ABORT=ON`](https://msdn.microsoft.com/en-us/library/ms188792.aspx) by default (can be turned off in `SQL`).
 ```csharp
 
 var sql = "SELECT transaction_id FROM sys.dm_tran_current_transaction; SELECT transaction_isolation_level FROM sys.dm_exec_sessions WHERE session_id = @@SPID";
