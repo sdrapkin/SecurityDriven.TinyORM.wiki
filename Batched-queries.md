@@ -63,16 +63,13 @@ Console.WriteLine(result);
 ```
 
 ## Custom batch sizes ##
-There are several opportunities to set a custom batch size:
 ```csharp
-var batch = DbContext.CreateQueryBatch(batchSize: 100); // setting custom batch size on creation
-for (int i = 0; i < 200; ++i)
+var batch = DbContext.CreateQueryBatch();
+for (int i = 0; i < 43; ++i)
 	batch.AddQuery("select [Answer] = 1;");
 
-batch.BatchSize = 123; // changing batch size later
-var newBatch = DbContext.CreateQueryBatch(queryBatchList: new[] { batch, batch }, batchSize: 1); // on combining
-int result = await db.CommitQueryBatchAsync(newBatch);
+int result = await db.CommitQueryBatchAsync(queryBatch: batch, batchSize: 10);
 Console.WriteLine(result);
-// -400
-// 400 separate batches with 1 query -- for API demonstration only, don't do this in production
+// -4
+// 3 batches with 10 queries and last batch with 13 queries
 ```
