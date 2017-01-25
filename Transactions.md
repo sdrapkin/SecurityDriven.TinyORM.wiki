@@ -95,3 +95,18 @@ using (var outerScope = DbContext.CreateTransactionScope())
 // Sum: 5
 // 2.0021145 seconds.
 ```
+
+## Query timeouts ##
+```csharp
+{
+	var result = await db.QueryAsync("WAITFOR DELAY '00:00:02'; SELECT [Answer] = 2;"); // default timeout
+	Console.WriteLine(result[0]);
+}
+// [Answer, 2] after 2-second wait
+
+{
+	var result = await db.QueryAsync("WAITFOR DELAY '00:00:02'; SELECT [Answer] = 2;", commandTimeout: 1);
+	Console.WriteLine(result[0]);
+}
+// throws SqlException "Execution Timeout Expired" after 1 second
+```
