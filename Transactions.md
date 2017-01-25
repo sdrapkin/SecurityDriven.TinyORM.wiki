@@ -35,6 +35,9 @@ using (var ts = DbContext.CreateTransactionScope())
 [transaction_id, 41154] [transaction_isolation_level, 2]
 */
 ```
+### Note: ###
+Do not use `var ts = new TransactionScope()` pattern - it will create a `SERIALIZABLE` transaction, which is almost never what you want (will likely severely degrade parallel transaction performance and throughput). Treat `new TransactionScope()` as an anti-pattern, and always use `DbContext.CreateTransactionScope()` instead, which defaults to a sane `READ COMMITTED` isolation level. It's another case of poor Microsoft API design with the best intentions...
+
 ## Changing Isolation Level ##
 ```csharp
 var sql = "SELECT transaction_id FROM sys.dm_tran_current_transaction; SELECT transaction_isolation_level FROM sys.dm_exec_sessions WHERE session_id = @@SPID";
