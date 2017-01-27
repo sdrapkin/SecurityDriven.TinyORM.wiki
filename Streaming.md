@@ -2,7 +2,9 @@ Many SQL Server databases store binary data in `varbinary(n)` or `varbinary(max)
 
 **TinyORM** makes BLOB streaming easy:
 ```csharp
-Task SequentialReaderAsync(string sql, /* sql parameters, if any */, Func<SqlDataReader, Task> actionAsync);
+Task SequentialReaderAsync(
+	string sql, /* sql parameters, if any */,
+	Func<SqlDataReader, Task> actionAsync);
 ```
 **SequentialReaderAsync** takes a query and a user-provided callback:
 
