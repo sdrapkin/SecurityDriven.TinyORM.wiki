@@ -40,4 +40,17 @@ query.Dump(); // shows nicely in LinqPad - comment out otherwise
 //   "@@Name" : "Stan"
 //   "@@Id"   : 123
 ```
+What if `Id` is an auto-incrementing `IDENTITY` column, which needs to be excluded from `INSERT` and its db-generated value retrieved:
+```csharp
+var query = QB.Insert(
+	obj: new { Name = "Stan", Id = 123},
+	tableName: "[CustomTableName]",
+	propFilter: n => !(n == "Id") );
+query.Dump(); // shows nicely in LinqPad - comment out otherwise
+// [QueryInfo]
+// [SQL] : "INSERT [CustomTableName] ([Name]) VALUES (@@Name)"
+// [ParameterMap] : [ Key : Value]
+//   "@@Name" : "Stan"
 
+int id = (await db.QueryAsync(query.SQL + "; SELECT SCOPE_IDENTITY();", query.ParameterMap))[0];
+```
