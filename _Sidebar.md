@@ -5,7 +5,7 @@
 * [[Multiple queries]]
 * [[Batched queries]]
 * [[Streaming]]
-* **Query builders**
+* **[[Query builders]]**
   * [[INSERT]]
   * [[UPDATE]]
   * [[UPDATE - Snapshot]]
