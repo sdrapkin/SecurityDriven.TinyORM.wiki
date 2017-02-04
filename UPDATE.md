@@ -37,3 +37,25 @@ query.Dump(); // shows nicely in LinqPad - comment out otherwise
 await db.QueryAsync(query); // executing the built query
 ```
 In the example above the `p` entity is being updated without any filter. In order to prevent accidental undesired mass-update of every row, `QB.Update()` will automatically create a `WHERE` filter on `Id` property of the entity. If `Id` property does not exist and no filter is provided, `QB.Update()` will throw an `ArgumentException` (`"whereSql" is empty and object does not contain "Id" property.`). In order to explicitly update every row, provide a `1=1` or any other true filter condition.
+
+## Partial updates ##
+Updating only the `Name`:
+```csharp
+var query = QB.Update(p, propFilter: c => c == "Name");
+query.Dump(); // shows nicely in LinqPad - comment out otherwise
+// [QueryInfo]
+// [SQL] : "UPDATE [Person] SET [Name]=@@Name WHERE Id=@w@Id"
+// [ParameterMap] : [Key : Value]
+//   "@@Name"      : "John"
+//   "@@w@Id"      : cf9fad7a-9775-28b9-7693-11e6ea3b1484
+```
+Updating everything except `Id` and `Name`:
+```csharp
+var query = QB.Update(p, propFilter: c => !(c == "Name" || c == "Id"));
+query.Dump(); // shows nicely in LinqPad - comment out otherwise
+// [QueryInfo]
+// [SQL] : "UPDATE [Person] SET [BirthDate]=@@BirthDate WHERE Id=@w@Id"
+// [ParameterMap] : [Key : Value]
+//   "@@BirthDate" : 1975-03-17 00:00:00
+//   "@@w@Id"      : cf9fad7a-9775-28b9-7693-11e6ea3b1484
+```
