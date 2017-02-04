@@ -1,3 +1,12 @@
+Signature:
+```csharp
+QB.Insert<T>(
+	T obj,
+	Predicate<string> propFilter = null,
+	string tableName = null
+)
+```
+
 Assume we have the following class:
 ```csharp
 // contains "SequentialGuid" and quiery builder "QB"
