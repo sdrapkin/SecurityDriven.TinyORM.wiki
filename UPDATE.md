@@ -36,3 +36,4 @@ query.Dump(); // shows nicely in LinqPad - comment out otherwise
 
 await db.QueryAsync(query); // executing the built query
 ```
+In the example above the `p` entity is being updated without any filter. In order to prevent accidental undesired mass-update of every row, `QB.Update()` will automatically create a `WHERE` filter on `Id` property of the entity. If `Id` property does not exist and no filter is provided, `QB.Update()` will throw an `ArgumentException` (`"whereSql" is empty and object does not contain "Id" property.`). In order to explicitly update every row, provide a `1=1` or any other true filter condition.
