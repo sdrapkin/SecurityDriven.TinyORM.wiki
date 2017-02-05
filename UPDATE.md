@@ -1,3 +1,13 @@
+Signature:
+```csharp
+QB.Update<T>(
+	T obj,
+	string whereSql = null,
+	Predicate<string> propFilter = null,
+	string tableName = null,
+	Dictionary <string, object> dict = null
+)
+```
 Assume we have the following class:
 ```csharp
 // contains "SequentialGuid" and quiery builder "QB"
