@@ -41,7 +41,7 @@ await db.QueryAsync(query); // executing the built query
 ```
 Showing parameterization and a custom table name:
 ```csharp
-var query = QB.Insert(obj: new { Name = "Stan", Id = 123}, tableName: "[CustomTableName]");
+var query = QB.Insert(obj: new { Name = "Stan", Id = 123}, tableName: "CustomTableName".AsSqlName());
 query.Dump(); // shows nicely in LinqPad - comment out otherwise
 // [QueryInfo]
 // [SQL] : "INSERT [CustomTableName] ([Name],[Id]) VALUES (@@Name,@@Id)"
@@ -53,7 +53,7 @@ What if `Id` is an auto-incrementing `IDENTITY` column, which needs to be exclud
 ```csharp
 var query = QB.Insert(
 	obj: new { Name = "Stan", Id = 123},
-	tableName: "[CustomTableName]",
+	tableName: "CustomTableName".AsSqlName(),
 	propFilter: n => !(n == "Id") );
 query.Dump(); // shows nicely in LinqPad - comment out otherwise
 // [QueryInfo]
