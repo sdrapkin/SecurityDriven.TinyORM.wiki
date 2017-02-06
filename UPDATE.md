@@ -69,3 +69,22 @@ query.Dump(); // shows nicely in LinqPad - comment out otherwise
 //   "@@BirthDate" : 1975-03-17 00:00:00
 //   "@@w@Id"      : cf9fad7a-9775-28b9-7693-11e6ea3b1484
 ```
+## Custom updates ##
+You can also provide a custom name-value property set via `dict` parameter. If `dict` is non-null, it will be used instead of properties on the `obj` instance:
+```csharp
+var query = QB.Update(
+	obj: default(object),
+	tableName: "Some name".AsSqlName(),
+	dict: new Dictionary<string, object>()
+	{
+		{ "Id", 123 },
+		{ "Name", "Stan" }
+	});
+query.Dump();
+// [QueryInfo]
+// [SQL] : "UPDATE [Some name] SET [Id]=@@Id,[Name]=@@Name WHERE Id=@w@Id"
+// [ParameterMap] : [Key : Value]
+//   "@@Id"        : 123
+//   "@@Name"      : "Stan"
+//   "@@w@Id"      : 123
+```
