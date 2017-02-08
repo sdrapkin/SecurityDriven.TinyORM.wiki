@@ -29,4 +29,6 @@ query.Dump(); // shows nicely in LinqPad - comment out otherwise
 // [ParameterMap] : [Key : Value]
 //   "@@Name"      : "John"
 //   "@@w@Id"      : cf9fad7a-9775-28b9-7693-11e6ea3b1484
+
+await db.QueryAsync(query); // executing the built query
 ```
