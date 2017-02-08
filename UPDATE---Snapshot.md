@@ -2,4 +2,4 @@ You can create a **snapshot** of any object, and compare/diff multiple snapshots
 
 The diff'ed snapshot predicate is reference-equal to `Snapshot.NoDifference` predicate when both snapshots are identical (_matching property names with matching values_).
 
-The diff'e snapshot predicate can be passed into `QB.Update(...Predicate<string> propFilter = null)` to update only those properties which have been changed between snapshots and for which `propFilter` returns `true`.
+The diff'ed snapshot predicate can be passed into `QB.Update(...Predicate<string> propFilter = null)` to update only those properties which have been changed between snapshots and for which `propFilter` returns `true`.
