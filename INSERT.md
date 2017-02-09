@@ -1,6 +1,6 @@
 Signature:
 ```csharp
-QB.Insert<T>(
+QueryInfo QB.Insert<T>(
 	T obj,
 	Predicate<string> propFilter = null,
 	string tableName = null
