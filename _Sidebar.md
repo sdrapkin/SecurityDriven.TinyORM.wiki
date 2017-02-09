@@ -10,6 +10,7 @@
   * [[UPDATE]]
   * [[UPDATE - Snapshot]]
   * [[DELETE]]
+  * [[MERGE]]
 * [[NULL values]]
 * [[String values]]
 * **Auditing**
