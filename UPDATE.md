@@ -1,8 +1,9 @@
 Signature:
 ```csharp
-QB.Update<T>(
+QueryInfo QB.Update<T>(
 	T obj,
 	string whereSql = null,
+	TParamType whereParam = null,
 	Predicate<string> propFilter = null,
 	string tableName = null,
 	Dictionary <string, object> dict = null
