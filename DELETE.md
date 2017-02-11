@@ -6,3 +6,10 @@ QueryInfo QB.Delete(
     TParamType whereParam = null
 )
 ```
+
+Getting the `tableName` from an existing class name:
+```csharp
+public class Person { ... }
+
+string tableName = typeof(Person).Name.AsSqlName(); // .AsSqlName() is an extension method
+```
