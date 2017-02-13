@@ -1,0 +1,1 @@
+All **TinyORM** string values are Unicode (since all .NET strings are Unicode), and get converted into `NVARCHAR(4000)` T-SQL type by default.
