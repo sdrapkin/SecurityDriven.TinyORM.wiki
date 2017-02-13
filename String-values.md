@@ -2,7 +2,7 @@
 * `NVARCHAR(4000)` if a string value is 4000 or fewer characters long
 * `NVARCHAR(MAX)` if a string value is more than 4000 characters long
 
-However, there are many legitimate reasons to use `NCHAR`/`CHAR`/`VARCHAR` T-SQL types, and **TinyORM** also provides helper methods to *explicitly* specify the T-SQL string type:
+However, there are many legitimate reasons to use `NCHAR`/`CHAR`/`VARCHAR` T-SQL types, and **TinyORM**  provides helper methods to *explicitly* specify the T-SQL string type:
 ```csharp
 await tinyorm_db.QueryAsync("SELECT @Name", new { @Name = "Stan".CHAR() }); // will send "Stan" as CHAR(8000)
 ```
