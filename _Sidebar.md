@@ -13,6 +13,7 @@
   * [[UPSERT]]
 * [[NULL values]]
 * [[String values]]
+* [[Execution scope]]
 * **Auditing**
   * [[Caller identity]]
   * [[Callsite tracking]]
