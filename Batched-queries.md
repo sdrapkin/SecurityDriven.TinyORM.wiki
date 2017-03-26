@@ -48,15 +48,15 @@ If you use [SQL Server Profiler](https://www.google.com/search?q=sql+server+prof
 ## Combining query batches ##
 Multiple `QueryBatch` objects can be combined:
 ```csharp
-var batch1 = DbContext.CreateQueryBatch();
-var batch2 = DbContext.CreateQueryBatch();
+var batch1 = QueryBatch.CreateQueryBatch();
+var batch2 = QueryBatch.CreateQueryBatch();
 for (int i = 0; i < 40; ++i)
 {
 	batch1.AddQuery("select [Answer] = 1;");
 	batch2.AddQuery("select [Answer] = 2;");
 }
 batch2.Append(batch1); // adding batch1 queries to batch2
-int result = await db.CommitQueryBatchAsync(DbContext.CreateQueryBatch(new[] { batch1, batch2 }));
+int result = await db.CommitQueryBatchAsync(QueryBatch.CreateQueryBatch(new[] { batch1, batch2 }));
 Console.WriteLine(result);
 // -3
 // No rows were changed per batch; 3 batches:
