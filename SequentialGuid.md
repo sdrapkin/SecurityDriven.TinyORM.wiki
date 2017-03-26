@@ -5,7 +5,7 @@ TinyORM's sequential .NET GUIDs have the following advantages over other COMBine
 * Extremely fast. `CreateSequentialGuid()` runtime cost is similar to calling `Guid.NewGuid()` twice.
 * Provides 64 bits of cryptographically-strong entropy/randomness.
   * Google required 2+ years and  2^63 computations to find a SHA1 [collision](https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html).
-* Captures creation DateTime with ~7min accuracy
+* Captures creation DateTime with ~7min accuracy.
   * Creation DateTime can be extracted with `SequentialGuid.ExtractDateTimeUtc(guid)`.
 * Works perfectly across multiple Threads, AppDomains, and Processes.
   * No synchronization costs are incurred, since all synchronization happens at the WindowsOS level.
