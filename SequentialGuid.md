@@ -9,3 +9,5 @@ TinyORM's sequential .NET GUIDs have the following advantages over other COMBine
   * Creation DateTime can be extracted with `SequentialGuid.ExtractDateTimeUtc(guid)`.
 * Works perfectly across multiple Threads, AppDomains, and Processes.
   * No synchronization costs are incurred, since all synchronization happens at the WindowsOS level.
+
+Sequential GUIDs implemented by TinyORM avoid the main disadvantages of using GUIDs for Clustered Keys and Primary Keys, while at the same time delivering a reasonable amount of entropy at 64 bits. We believe they strike a good balance between security and performance.
