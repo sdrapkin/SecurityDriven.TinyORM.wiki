@@ -3,7 +3,12 @@ For **multi-result** queries use `db.QueryMultipleAsync(...)` which returns  `Ta
 
 Each `dynamic` object is an instance of `RowStore` class.
 ```csharp
-var results = await db.QueryMultipleAsync("SELECT * FROM sys.databases; SELECT * from sys.objects");
+var db = DbContext.CreateDbContext(connString);
+
+var results = await db.QueryMultipleAsync(@"
+	SELECT TOP 4 * FROM sys.databases;
+	SELECT TOP 4 * FROM sys.objects");
+
 foreach (var result in results)
 	foreach (var row in result)
 		Console.WriteLine(row);
