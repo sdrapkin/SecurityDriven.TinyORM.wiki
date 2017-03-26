@@ -4,36 +4,38 @@ All queries can be batched. However, the batch execution only returns the **sum*
 `QueryBatch` is a simple ordered list or queries. Batched queries are intelligently split over one or more database calls. If the last batch is _short_ (less than 1/3 of batch size), it will be merged into the previous batch rather than trigger an additional database call. Default batch size is `50` queries (can be user-provided, of course).
 
 ## Single batch ##
+
 ```csharp
-var batch = DbContext.CreateQueryBatch();
+var db = DbContext.CreateDbContext(connString);
+
+var batch1 = QueryBatch.CreateQueryBatch();
 for (int i = 0; i < 50; ++i)
-	batch.AddQuery("select [Answer] = 2;");
-
-int result = await db.CommitQueryBatchAsync(batch);
-Console.WriteLine(result);
-// -1
-// No rows were changed per batch; 1 batch only (default batch size is 50).
-```
-
-```csharp
-var batch1 = DbContext.CreateQueryBatch();
-for (int i = 0; i < 65; ++i)
 	batch1.AddQuery("select [Answer] = 2;");
 
-int result = await db.CommitQueryBatchAsync(batch1);
-Console.WriteLine(result);
+int result1 = await db.CommitQueryBatchAsync(batch1);
+Console.WriteLine(result1);
+// -1
+// No rows were changed per batch; 1 batch only (default batch size is 50).
+
+var batch2 = QueryBatch.CreateQueryBatch();
+for (int i = 0; i < 65; ++i)
+	batch2.AddQuery("select [Answer] = 2;");
+
+int result2 = await db.CommitQueryBatchAsync(batch2);
+Console.WriteLine(result2);
 // -1
 // No rows were changed per batch; 1 batch only (short 2nd batch of 15 queries merged into the 1st batch)
 // short batch is 50/3 = 16 queries or less
 ```
+
 ## Multiple batches ##
 ```csharp
-var batch2 = DbContext.CreateQueryBatch();
+var batch3 = QueryBatch.CreateQueryBatch();
 for (int i = 0; i < 70; ++i)
-	batch2.AddQuery("select [Answer] = 2;");
+	batch3.AddQuery("select [Answer] = 2;");
 
-int result = await db.CommitQueryBatchAsync(batch2);
-Console.WriteLine(result);
+int result3 = await db.CommitQueryBatchAsync(batch3);
+Console.WriteLine(result3);
 // -2
 // No rows were changed per batch; 2 batches:
 // 1st batch of 50 queries and 2nd batch of 20 queries
