@@ -7,7 +7,7 @@ var db = DbContext.CreateDbContext(connString);
 
 var results = await db.QueryMultipleAsync(@"
 	SELECT TOP 4 * FROM sys.databases;
-	SELECT TOP 4 * FROM sys.objects");
+	SELECT TOP 4 * FROM sys.objects;");
 
 foreach (var result in results)
 	foreach (var row in result)
@@ -20,7 +20,7 @@ var db = DbContext.CreateDbContext(connString);
 
 var results = await db.QueryMultipleAsync(@"
 	SELECT TOP 4 * FROM sys.databases;
-	SELECT TOP 4 * FROM sys.objects");
+	SELECT TOP 4 * FROM sys.objects;");
 
 (var databases, var objects) = results; // requires "System.ValueTuple" dependency (Nuget)
 
