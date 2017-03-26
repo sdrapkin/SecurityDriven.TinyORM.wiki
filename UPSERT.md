@@ -36,3 +36,15 @@ await db.QueryAsync(query); // executing the upsert query
 ```
 
 [`HOLDLOCK`](http://weblogs.sqlteam.com/dang/archive/2009/01/31/UPSERT-Race-Condition-With-MERGE.aspx) (`SERIALIZABLE`) query hint ensures that the UPSERT is atomic under all transaction isolation levels.
+
+## Upsert customization
+The full ```Upsert<T>``` signature is:
+```csharp
+ QueryInfo Upsert<T>(
+	T obj,
+	string tableName = null, // custom Target table name (class T name is default)
+	Predicate<string> excludedInsertProperties = null, // property names to exclude for INSERT
+	Predicate<string> includedUpdateProperties = null, // property names to only-include for UPDATE
+	string mergeOnSql = null) // custom MERGE condition ("Id" equality is default)
+	where T : class
+```
