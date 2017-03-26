@@ -67,7 +67,7 @@ Console.WriteLine(result);
 ## Custom batch sizes ##
 Specifying custom batch size explicitly (per commit):
 ```csharp
-var batch = DbContext.CreateQueryBatch();
+var batch = QueryBatch.CreateQueryBatch();
 for (int i = 0; i < 43; ++i)
 	batch.AddQuery("select [Answer] = 1;");
 
@@ -79,7 +79,7 @@ Console.WriteLine(result);
 
 Changing the default batch size on db context:
 ```csharp
-var batch = DbContext.CreateQueryBatch();
+var batch = QueryBatch.CreateQueryBatch();
 for (int i = 0; i < 43; ++i)
 	batch.AddQuery("select [Answer] = 1;");
 
