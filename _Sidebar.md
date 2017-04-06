@@ -13,6 +13,7 @@
   * [[UPSERT]]
 * [[NULL values]]
 * [[String values]]
+* [[TVP support]]
 * [[Execution scope]]
 * **Auditing**
   * [[Caller identity]]
