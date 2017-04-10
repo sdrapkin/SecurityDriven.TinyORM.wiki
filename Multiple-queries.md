@@ -1,5 +1,5 @@
-For **single-result** queries use `db.QueryAsync(...)` which returns `Task<IReadOnlyList<dynamic>>`.<br/>
-For **multi-result** queries use `db.QueryMultipleAsync(...)` which returns  `Task<IReadOnlyList<IReadOnlyList<dynamic>>>`.
+For **single-result** queries use `db.QueryAsync(...)` which returns `ValueTask<IReadOnlyList<dynamic>>`.<br/>
+For **multi-result** queries use `db.QueryMultipleAsync(...)` which returns  `ValueTask<IReadOnlyList<IReadOnlyList<dynamic>>>`.
 
 Each `dynamic` object is an instance of `RowStore` class.
 ```csharp
