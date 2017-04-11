@@ -4,7 +4,7 @@ One example is database-side logging/auditing of all queries, and linking each q
 
 **TinyORM** leverages [`CONTEXT_INFO`](https://msdn.microsoft.com/en-CA/library/ms187768.aspx) feature of SQL Server to automatically send 16 bytes of client-side caller identity (ex. a `Guid`) with each query.
 
-On the client side you can use the `.SetCallerIdentityDelegate(Func<CallerIdentity> callerIdentity)` method of `DbContext`.
+On the client side you can use the `.CallerIdentityDelegate` property of `DbContext` instance to set a custom caller identity delegate.
 
 On the database side a query (or a trigger) can read the caller identity from first 16 bytes of `CONTEXT_INFO()`:
 ```sql
@@ -15,7 +15,7 @@ Full example:
 ```csharp
 var dbContext = DbContext.CreateDbContext("connection string");
 
-dbContext.SetCallerIdentityDelegate(() =>
+dbContext.CallerIdentityDelegate = () =>
 {
 	// replace with your context-specific user id retrieval logic 
 	Guid user_id = new Guid("12345678-ABCD-ABCD-ABCD-0123456789AB");
@@ -27,4 +27,4 @@ dbContext.SetCallerIdentityDelegate(() =>
 	// [ key: "UserIdentity", value: 12345678-abcd-abcd-abcd-0123456789ab ]
 }
 ```
-If context identity is not explicitly set on `DbContext`, `Guid.Empty` is used by default.
+If context identity is not explicitly set on a `DbContext` instance, `Guid.Empty` is used by default.
