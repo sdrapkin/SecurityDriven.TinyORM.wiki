@@ -17,5 +17,5 @@ var result = await db.QueryAsync("select * from @tvp", new { tvp });
 result.Select(row => row.Id).Dump(); // displays 1000 guids
 ```
 
-Complex multi-column TVPs can be sent via a custom-built `DataTable` instance, instead of `.AsTVP()` helper.<br/>
+Complex multi-column TVPs can be sent via a custom-built `DataTable` instance.<br/>
 [Memory-optimized](https://msdn.microsoft.com/en-us/library/dn535766.aspx) UDTTs have been tested to work as well.
