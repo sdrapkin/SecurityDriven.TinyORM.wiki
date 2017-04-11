@@ -14,7 +14,7 @@
 * [[NULL values]]
 * [[String values]]
 * [[TVP support]]
-* [[Execution scope]]
+* [[Execution context]]
 * **Auditing**
   * [[Caller identity]]
   * [[Callsite tracking]]
