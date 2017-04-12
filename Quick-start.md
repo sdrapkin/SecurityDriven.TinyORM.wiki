@@ -36,6 +36,7 @@ Console.WriteLine(poco.Answer); // 5
 // static projection of a list of rows:
 var ids = await db.QueryAsync("select [Answer] = object_id from sys.objects;");
 var pocoArray = ids.ToObjectArray(() => new POCO());
+var pocoArray_AlternativeSyntax = ids.ToObjectArray<POCO>();
 for (int i = 0; i < pocoArray.Length; ++i) Console.WriteLine(ids[i].Answer);
 ```
 
@@ -125,4 +126,3 @@ foreach (var row in rows)
 { Name = sysallocunits, ObjectId = 7 }
 */
 ```
-> [..unfinished..]
