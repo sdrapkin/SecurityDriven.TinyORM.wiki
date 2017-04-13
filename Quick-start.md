@@ -1,5 +1,5 @@
 ## Install TinyORM From [NuGet](https://www.nuget.org/packages/TinyORM) ##
-`Install-Package TinyORM`
+> ### `Install-Package TinyORM` ###
 
 ## Basic query ##
 ```csharp
