@@ -19,4 +19,4 @@
   * [[Caller identity]]
   * [[Callsite tracking]]
 * [[SequentialGuid]]
-* .NET Core Support
+* [[.NET Core Support]]
