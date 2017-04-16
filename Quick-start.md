@@ -30,13 +30,14 @@ public class POCO
 
 ```csharp
 // single static projection:
-var poco = (rows[0] as RowStore).ToObject(() => new POCO());
+var poco = (rows[0] as RowStore).ToObject<POCO>();
+var poco_via_factory = (rows[0] as RowStore).ToObject(() => new POCO());
 Console.WriteLine(poco.Answer); // 5
 
 // static projection of a list of rows:
 var ids = await db.QueryAsync("select [Answer] = object_id from sys.objects;");
-var pocoArray = ids.ToObjectArray(() => new POCO());
-var pocoArray_AlternativeSyntax = ids.ToObjectArray<POCO>();
+var pocoArray = ids.ToObjectArray<POCO>();
+var pocoArray_via_factory = ids.ToObjectArray(() => new POCO());
 for (int i = 0; i < pocoArray.Length; ++i) Console.WriteLine(ids[i].Answer);
 ```
 
