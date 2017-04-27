@@ -62,9 +62,9 @@ var emptyResult = await db.QueryAsync(
 ```
 ## Parameterization - Dictionary ##
 ```csharp
-var parameters = new Dictionary<string, object>();
-parameters.Add("@low", 10);
-parameters.Add("@high", 40);
+var parameters = new Dictionary<string, (object, Type)>();
+parameters.Add("@low", 10.WithType()); // .WithType() is a helper extension method
+parameters.Add("@high", 40.WithType());
 
 var ids = await db.QueryAsync(
     "select [Answer] = object_id from sys.objects where object_id between @low and @high;",
