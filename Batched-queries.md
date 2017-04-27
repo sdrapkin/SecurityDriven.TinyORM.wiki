@@ -6,9 +6,9 @@ All queries can be batched. However, the batch execution only returns the **sum*
 ## Single batch ##
 
 ```csharp
-var db = DbContext.CreateDbContext(connString);
+var db = DbContext.Create(connString);
 
-var batch1 = QueryBatch.CreateQueryBatch();
+var batch1 = QueryBatch.Create();
 for (int i = 0; i < 50; ++i)
 	batch1.AddQuery("select [Answer] = 2;");
 
@@ -17,7 +17,7 @@ Console.WriteLine(result1);
 // -1
 // No rows were changed per batch; 1 batch only (default batch size is 50).
 
-var batch2 = QueryBatch.CreateQueryBatch();
+var batch2 = QueryBatch.Create();
 for (int i = 0; i < 65; ++i)
 	batch2.AddQuery("select [Answer] = 2;");
 
@@ -30,7 +30,7 @@ Console.WriteLine(result2);
 
 ## Multiple batches ##
 ```csharp
-var batch3 = QueryBatch.CreateQueryBatch();
+var batch3 = QueryBatch.Create();
 for (int i = 0; i < 70; ++i)
 	batch3.AddQuery("select [Answer] = 2;");
 
@@ -48,15 +48,15 @@ If you use [SQL Server Profiler](https://www.google.com/search?q=sql+server+prof
 ## Combining query batches ##
 Multiple `QueryBatch` objects can be combined:
 ```csharp
-var batch1 = QueryBatch.CreateQueryBatch();
-var batch2 = QueryBatch.CreateQueryBatch();
+var batch1 = QueryBatch.Create();
+var batch2 = QueryBatch.Create();
 for (int i = 0; i < 40; ++i)
 {
 	batch1.AddQuery("select [Answer] = 1;");
 	batch2.AddQuery("select [Answer] = 2;");
 }
 batch2.Append(batch1); // adding batch1 queries to batch2
-int result = await db.CommitQueryBatchAsync(QueryBatch.CreateQueryBatch(new[] { batch1, batch2 }));
+int result = await db.CommitQueryBatchAsync(QueryBatch.Create(new[] { batch1, batch2 }));
 Console.WriteLine(result);
 // -3
 // No rows were changed per batch; 3 batches:
@@ -67,7 +67,7 @@ Console.WriteLine(result);
 ## Custom batch sizes ##
 Specifying custom batch size explicitly (per commit):
 ```csharp
-var batch = QueryBatch.CreateQueryBatch();
+var batch = QueryBatch.Create();
 for (int i = 0; i < 43; ++i)
 	batch.AddQuery("select [Answer] = 1;");
 
@@ -79,7 +79,7 @@ Console.WriteLine(result);
 
 Changing the default batch size on db context:
 ```csharp
-var batch = QueryBatch.CreateQueryBatch();
+var batch = QueryBatch.Create();
 for (int i = 0; i < 43; ++i)
 	batch.AddQuery("select [Answer] = 1;");
 
