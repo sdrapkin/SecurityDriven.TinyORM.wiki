@@ -10,7 +10,7 @@ using SecurityDriven.TinyORM;
 
 ```csharp
 // create DbContext instance out of some connection string
-var db = DbContext.CreateDbContext(connectionString:
+var db = DbContext.Create(connectionString:
   "Data Source=.\\SQL2012;Initial Catalog=tempdb;Integrated Security=True;Pooling=true;Max Pool Size=3000;");
 
 var rows = await db.QueryAsync("select [Answer] = 2 + 3"); // "rows" is of type IReadOnlyList<dynamic>
