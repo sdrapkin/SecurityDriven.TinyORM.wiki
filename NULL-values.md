@@ -16,6 +16,6 @@ var result = await db.QueryAsync("UPDATE [SomeTable] SET [IntValue] = @Val WHERE
 	new Dictionary<string, object>
 	{
 		{ "@Id" , new Guid("cf9fad7a-9775-28b9-7693-11e6ea3b1484") },
-		{ "@Val" , default(int?).WithValue() } // setting [IntValue] to NULL
+		{ "@Val" , default(int?).WithType() } // setting [IntValue] to NULL
 	});
 ```
