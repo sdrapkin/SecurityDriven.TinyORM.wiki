@@ -4,7 +4,7 @@
 
 However, there are many legitimate reasons to use `NCHAR`/`CHAR`/`VARCHAR` T-SQL types, and **TinyORM**  provides helper methods to *explicitly* specify the T-SQL string type:
 ```csharp
-await tinyorm_db.QueryAsync("SELECT @Name", new { @Name = "Stan".CHAR() }); // will send "Stan" as CHAR(8000)
+await db.QueryAsync("SELECT @Name", new { @Name = "Stan".CHAR() }); // will send "Stan" as CHAR(8000)
 ```
 The following string extension methods are available:
 * `.CHAR()` -- which converts to `CHAR(8000)` in T-SQL
