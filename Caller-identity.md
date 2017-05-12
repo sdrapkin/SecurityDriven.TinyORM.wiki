@@ -13,7 +13,7 @@ SELECT CAST(CONTEXT_INFO() AS UNIQUEIDENTIFIER);
 
 Full example:
 ```csharp
-var dbContext = DbContext.CreateDbContext("connection string");
+var dbContext = DbContext.Create("connection string");
 
 dbContext.CallerIdentityDelegate = () =>
 {
