@@ -9,7 +9,7 @@ CREATE TYPE GuidTable AS TABLE
 ```
 Once you have a suitable UDTT defined within a SQL Server database, you can use **TinyORM** to send arrays or lists of values as TVPs, which will be accessible as table variables:
 ```csharp
-var db = DbContext.CreateDbContext(connString);
+var db = DbContext.CreateDb(connString);
 
 var data = Enumerable.Range(0,1000).Select(i=> Guid.NewGuid()).ToArray(); // let's generate some data
 var tvp = data.AsTVP("GuidTable"); // using "GuidTable" UDTT created above
