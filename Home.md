@@ -1,4 +1,4 @@
-![TinyORM](raw/master/TinyORM-Logo.png "TinyORM")
+![TinyORM](https://raw.githubusercontent.com/sdrapkin/SecurityDriven.TinyORM/master/TinyORM-Logo.png "TinyORM")
 # Simple, fast, and secure micro ORM for .NET. #
 
 **TinyORM** by [Stan Drapkin](https://github.com/sdrapkin "Stan Drapkin") [sdrapkin at sdprime dot com]
