@@ -19,4 +19,5 @@
   * [[Caller identity]]
   * [[Callsite tracking]]
 * [[SequentialGuid]]
+* [[Nontransactional T-SQL]]
 * [[.NET Core Support]]
