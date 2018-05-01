@@ -15,7 +15,7 @@ p.Dump(); // shows nicely in LinqPad - comment out otherwise
 // [Person]
 //  Name      : "John"
 //  Id        :  cf9fad7a-9775-28b9-7693-11e6ea3b1484
-//  BirthDate :  1975-03-`7 00:00:00
+//  BirthDate :  1975-03-17 00:00:00
 
 var snap1 = Snapshot.Create(p);
 p.Name = "Daniel"; // make a change
