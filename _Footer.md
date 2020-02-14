@@ -1,1 +1,1 @@
-Copyright (c) 2016-2019 Stan Drapkin
+Copyright (c) 2016-2020 Stan Drapkin
